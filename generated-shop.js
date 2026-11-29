@@ -10,8 +10,8 @@ window.GENERATED_SHOP = {
     "42697144",
     "12517138",
     "40070064",
-    "12852155",
     "40222148",
+    "12852155",
     "41803388",
     "13037374",
     "40538932",
@@ -100,16 +100,16 @@ window.GENERATED_SHOP = {
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=40070064&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
-      "id": "12852155",
-      "title": "25年8月图集合",
-      "cover": "https://i0.hdslb.com/bfs/mall/mall/ac/01/286c57283d784281732d30e029754081.png",
-      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=12852155&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
-    },
-    {
       "id": "40222148",
       "title": "26年1月崩三图集合",
       "cover": "https://i0.hdslb.com/bfs/mall/mall/98/fd/1120e9a64896694d7df8ded09f2e8132.png",
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=40222148&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
+    },
+    {
+      "id": "12852155",
+      "title": "25年8月图集合",
+      "cover": "https://i0.hdslb.com/bfs/mall/mall/ac/01/286c57283d784281732d30e029754081.png",
+      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=12852155&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
       "id": "41803388",
@@ -262,5 +262,5 @@ window.GENERATED_SHOP = {
       "url": "https://www.bilibili.com/cheese/upower/cashier?navhide=1&mid=651921014&otype=up&oid=651921014&levels=10&prePage=cps&msource=cps_showcase_651921014"
     }
   ],
-  "updatedAt": "2026-11-28T17:44:01.112Z"
+  "updatedAt": "2026-11-29T20:57:27.863Z"
 };
