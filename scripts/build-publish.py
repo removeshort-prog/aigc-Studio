@@ -58,8 +58,8 @@ def build_image_map() -> dict[str, str]:
             continue
         if SKIP_LOCAL_GALLERY_ASSETS and relative_parts[:2] == ("assets", "images"):
             continue
-        # Pre-sized lossless previews must not be passed through the lossy encoder.
-        if relative_parts[:4] == ("preview", "media", "sponsor", "notes") and src.suffix == ".webp":
+        # Pre-sized previews and covers are already WebP and must stay byte-for-byte.
+        if relative_parts[:3] == ("preview", "media", "sponsor") and relative_parts[3] in {"notes", "covers"} and src.suffix == ".webp":
             copy_regular_file(src)
             continue
         if src.suffix.lower() in IMAGE_EXTS:

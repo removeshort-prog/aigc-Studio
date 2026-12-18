@@ -17,9 +17,9 @@
     9: 'https://b23.tv/gtGCgZM', 10: 'https://b23.tv/anV8yUt',
     11: 'https://b23.tv/JLDe5UP'
   };
-  function release(month, name, key, count = 3) {
+  function release(month, name, key, cover, count = 3) {
     return {
-      title: `${month}月 · ${name}`, url: shops[month],
+      title: `${month}月 · ${name}`, url: shops[month], cover,
       previews: Array.from({length: count}, (_, i) => `notes/${key}-${i + 1}`)
     };
   }
@@ -28,30 +28,31 @@
   }
   const products = isLive ? [
     series(['德莉莎'], {...moon, url: shops[9]}),
-    series(['德莉莎'], release(8, '单人纯爱（主教）', 'theresa-08', 2)),
+    series(['德莉莎'], release(8, '单人纯爱（主教）', 'theresa-08', 'covers/theresa-08', 2)),
     series(['德莉莎'], {
       title: '11月 · 观星',
+      cover: 'covers/theresa-11',
       previews: ['notes/theresa-11-1', 'notes/theresa-11-2', 'notes/theresa-11-3']
     }),
-    series(['琪亚娜'], release(5, '单人纯爱（终焉）', 'kiana-05', 2)),
-    series(['琪亚娜'], release(6, '琪芽百合（终焉 始源）', 'kiana-06')),
-    series(['琪亚娜'], release(7, '单人纯爱（终焉）', 'kiana-07')),
-    series(['爱莉希雅'], release(5, '单人纯爱（原皮）', 'elysia-05', 2)),
-    series(['爱莉希雅'], release(7, '单人纯爱（女仆）', 'elysia-07')),
-    series(['爱莉希雅'], release(9, '单人纯爱（爱愿）', 'elysia-09')),
-    series(['爱莉希雅'], release(10, '单人纯爱（庭院）', 'elysia-10')),
+    series(['琪亚娜'], release(5, '单人纯爱（终焉）', 'kiana-05', 'covers/kiana-05', 2)),
+    series(['琪亚娜'], release(6, '琪芽百合（终焉 始源）', 'kiana-06', 'covers/kiana-06')),
+    series(['琪亚娜'], release(7, '单人纯爱（终焉）', 'kiana-07', 'covers/kiana-07')),
+    series(['爱莉希雅'], release(5, '单人纯爱（原皮）', 'elysia-05', 'covers/elysia-05', 2)),
+    series(['爱莉希雅'], release(7, '单人纯爱（女仆）', 'elysia-07', 'covers/elysia-07')),
+    series(['爱莉希雅'], release(9, '单人纯爱（爱愿）', 'elysia-09', 'covers/elysia-09')),
+    series(['爱莉希雅'], release(10, '单人纯爱（庭院）', 'elysia-10', 'covers/elysia-10')),
     series(['塞西莉亚'],
-      release(6, '单人纯爱01（果体围裙）', 'cecilia-06-01'),
-      release(6, '单人纯爱02（果体围裙）', 'cecilia-06-02')),
+      release(6, '单人纯爱01（果体围裙）', 'cecilia-06-01', 'covers/cecilia-06'),
+      release(6, '单人纯爱02（果体围裙）', 'cecilia-06-02', 'covers/cecilia-06')),
     series(['琪亚娜', '塞西莉亚'],
-      release(8, '母女盖饭01', 'kiana-cecilia-08-01'),
-      release(9, '母女盖饭02', 'kiana-cecilia-09-02', 2)),
-    series(['塞西莉亚'], release(10, '单人纯爱', 'cecilia-10')),
+      release(8, '母女盖饭01', 'kiana-cecilia-08-01', 'covers/kiana-cecilia-08'),
+      release(9, '母女盖饭02', 'kiana-cecilia-09-02', 'covers/kiana-cecilia-08', 2)),
+    series(['塞西莉亚'], release(10, '单人纯爱', 'cecilia-10', 'covers/cecilia-10')),
     series(['布洛妮娅'],
-      release(7, '单人纯爱01', 'bronya-07-01'),
-      release(8, '单人纯爱02', 'bronya-08-02', 2)),
-    series(['布洛妮娅'], release(10, '单人纯爱', 'bronya-10')),
-    series(['希儿'], release(11, '单人纯爱（大希儿）', 'seele-11'))
+      release(7, '单人纯爱01', 'bronya-07-01', 'covers/bronya-07'),
+      release(8, '单人纯爱02', 'bronya-08-02', 'covers/bronya-07', 2)),
+    series(['布洛妮娅'], release(10, '单人纯爱', 'bronya-10', 'covers/bronya-10')),
+    series(['希儿'], release(11, '单人纯爱（大希儿）', 'seele-11', 'covers/seele-11'))
   ] : [
     {
       title: '8月 · 单人纯爱（主教）', pages: 48, cg: 12, price: 4.9, original: 9.9,

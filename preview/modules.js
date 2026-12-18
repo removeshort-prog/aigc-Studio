@@ -167,7 +167,7 @@
 
     try {
       if (id === "sponsor") {
-        await loadScript("./cards.js?v=role-sets");
+        await loadScript("./cards.js?v=covers");
         if (sheet !== current) return;
         watchSponsor(sheet);
       } else if (id === "custom") {
