@@ -10,9 +10,9 @@ window.GENERATED_SHOP = {
     "40931105",
     "12517138",
     "40070064",
+    "41803388",
     "40222148",
     "12852155",
-    "41803388",
     "13037374",
     "40538932",
     "40538952",
@@ -102,6 +102,12 @@ window.GENERATED_SHOP = {
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=40070064&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
+      "id": "41803388",
+      "title": "单角色26年1-7集合",
+      "cover": "https://i0.hdslb.com/bfs/mall/mall/cd/06/9561c55df9ce2a255fd5a24c94b83b6b.jpg",
+      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=41803388&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
+    },
+    {
       "id": "40222148",
       "title": "26年1月崩三图集合",
       "cover": "https://i0.hdslb.com/bfs/mall/mall/98/fd/1120e9a64896694d7df8ded09f2e8132.png",
@@ -112,12 +118,6 @@ window.GENERATED_SHOP = {
       "title": "25年8月图集合",
       "cover": "https://i0.hdslb.com/bfs/mall/mall/ac/01/286c57283d784281732d30e029754081.png",
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=12852155&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
-    },
-    {
-      "id": "41803388",
-      "title": "单角色26年1-7集合",
-      "cover": "https://i0.hdslb.com/bfs/mall/mall/cd/06/9561c55df9ce2a255fd5a24c94b83b6b.jpg",
-      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=41803388&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
       "id": "13037374",
@@ -276,5 +276,5 @@ window.GENERATED_SHOP = {
       "url": "https://www.bilibili.com/cheese/upower/cashier?navhide=1&mid=651921014&otype=up&oid=651921014&levels=10&prePage=cps&msource=cps_showcase_651921014"
     }
   ],
-  "updatedAt": "2026-12-10T22:24:45.026Z"
+  "updatedAt": "2026-12-18T05:57:02.956Z"
 };
