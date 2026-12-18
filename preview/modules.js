@@ -62,6 +62,7 @@
     if (current !== sheet) return;
     for (const img of images) {
       const url = img.dataset.src;
+      if (img.dataset.srcset && !img.srcset) img.srcset = img.dataset.srcset;
       if (sheet.urls.has(url)) {
         if (!img.hasAttribute("src")) img.src = url;
         continue;
@@ -84,27 +85,41 @@
     showProgress(sheet);
   }
 
-  function watchGallery(sheet) {
+  function watchImages(sheet, targets, collect) {
     observer?.disconnect();
-    const frames = qs("#directGallery").querySelectorAll(
-      ".masonry-gallery-sfw .masonry-card:not([hidden]) .masonry-frame, " +
-      ".is-nsfw-enabled .masonry-card:not([hidden]) .masonry-frame"
-    );
-    if (!frames.length) return showProgress(sheet);
+    if (!targets.length) return showProgress(sheet);
     observer = new IntersectionObserver((entries, source) => {
       if (current !== sheet || source !== observer) return;
       const images = [];
       for (const {isIntersecting, target} of entries) {
-        if (!isIntersecting) continue;
+        if (!isIntersecting || target.hidden) continue;
         source.unobserve(target);
-        if (isLive && typeof loadImageFavorite === "function") {
-          loadImageFavorite(target.closest(".masonry-card").querySelector(".masonry-favorite"));
-        }
-        images.push(target.querySelector("img"));
+        images.push(...collect(target));
       }
       loadImages(sheet, images);
     }, { rootMargin: "160px 0px" });
-    frames.forEach(frame => observer.observe(frame));
+    targets.forEach(target => observer.observe(target));
+  }
+
+  function watchGallery(sheet) {
+    const frames = qs("#directGallery").querySelectorAll(
+      ".masonry-gallery-sfw .masonry-card:not([hidden]) .masonry-frame, " +
+      ".is-nsfw-enabled .masonry-card:not([hidden]) .masonry-frame"
+    );
+    watchImages(sheet, frames, frame => {
+      if (isLive && typeof loadImageFavorite === "function") {
+        loadImageFavorite(frame.closest(".masonry-card").querySelector(".masonry-favorite"));
+      }
+      return [frame.querySelector("img")];
+    });
+  }
+
+  function watchSponsor(sheet) {
+    const root = qs("#sponsorCards").shadowRoot;
+    if (!isLive) return loadImages(sheet, root.querySelectorAll("img[data-src]"));
+    // Fetch the whole horizontal strip only when its selected part nears the viewport.
+    watchImages(sheet, root.querySelectorAll("#products article:not([hidden])"),
+      card => card.querySelectorAll("img[data-src]"));
   }
 
   async function openSheet(id, filter) {
@@ -152,10 +167,9 @@
 
     try {
       if (id === "sponsor") {
-        await loadScript("./cards.js?v=live-moon");
+        await loadScript("./cards.js?v=role-sets");
         if (sheet !== current) return;
-        const root = qs("#sponsorCards").shadowRoot;
-        loadImages(sheet, root.querySelectorAll("img[data-src]"));
+        watchSponsor(sheet);
       } else if (id === "custom") {
         await loadScript("./custom.js");
         if (sheet !== current) return;
@@ -222,7 +236,10 @@
     if (button && button.dataset.filter !== worksFilter) openSheet("direct", button.dataset.filter);
   });
   qs("#directGallery").addEventListener("galleryvisibility", () => {
-    if (observer) watchGallery(current);
+    if (observer && (current.id === "direct" || current.id === "style-showcase")) watchGallery(current);
+  });
+  qs("#sponsor").addEventListener("sponsorvisibility", () => {
+    if (current.id === "sponsor") watchSponsor(current);
   });
 
   // A scroll that reaches the edge cannot turn the sheet. Require a separate

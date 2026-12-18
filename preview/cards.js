@@ -10,8 +10,49 @@
     title: '9月 · 单人纯爱（大月下）',
     cover: 'moon0', previews: ['moon1', 'moon2', 'moon3']
   };
-  // Only the approved set is live. Sample prices and sizes belong to the demo.
-  const products = isLive ? [moon] : [
+  // The shop URLs in the notes are monthly, even for two parts of one story.
+  const shops = {
+    5: 'https://b23.tv/27NlxxD', 6: 'https://b23.tv/3K613dw',
+    7: 'https://b23.tv/8Sk1TY9', 8: 'https://b23.tv/awCHzll',
+    9: 'https://b23.tv/gtGCgZM', 10: 'https://b23.tv/anV8yUt',
+    11: 'https://b23.tv/JLDe5UP'
+  };
+  function release(month, name, key, count = 3) {
+    return {
+      title: `${month}月 · ${name}`, url: shops[month],
+      previews: Array.from({length: count}, (_, i) => `notes/${key}-${i + 1}`)
+    };
+  }
+  function series(roles, ...items) {
+    return {roles, items, current: items[0]};
+  }
+  const products = isLive ? [
+    series(['德莉莎'], {...moon, url: shops[9]}),
+    series(['德莉莎'], release(8, '单人纯爱（主教）', 'theresa-08', 2)),
+    series(['德莉莎'], {
+      title: '11月 · 观星',
+      previews: ['notes/theresa-11-1', 'notes/theresa-11-2', 'notes/theresa-11-3']
+    }),
+    series(['琪亚娜'], release(5, '单人纯爱（终焉）', 'kiana-05', 2)),
+    series(['琪亚娜'], release(6, '琪芽百合（终焉 始源）', 'kiana-06')),
+    series(['琪亚娜'], release(7, '单人纯爱（终焉）', 'kiana-07')),
+    series(['爱莉希雅'], release(5, '单人纯爱（原皮）', 'elysia-05', 2)),
+    series(['爱莉希雅'], release(7, '单人纯爱（女仆）', 'elysia-07')),
+    series(['爱莉希雅'], release(9, '单人纯爱（爱愿）', 'elysia-09')),
+    series(['爱莉希雅'], release(10, '单人纯爱（庭院）', 'elysia-10')),
+    series(['塞西莉亚'],
+      release(6, '单人纯爱01（果体围裙）', 'cecilia-06-01'),
+      release(6, '单人纯爱02（果体围裙）', 'cecilia-06-02')),
+    series(['琪亚娜', '塞西莉亚'],
+      release(8, '母女盖饭01', 'kiana-cecilia-08-01'),
+      release(9, '母女盖饭02', 'kiana-cecilia-09-02', 2)),
+    series(['塞西莉亚'], release(10, '单人纯爱', 'cecilia-10')),
+    series(['布洛妮娅'],
+      release(7, '单人纯爱01', 'bronya-07-01'),
+      release(8, '单人纯爱02', 'bronya-08-02', 2)),
+    series(['布洛妮娅'], release(10, '单人纯爱', 'bronya-10')),
+    series(['希儿'], release(11, '单人纯爱（大希儿）', 'seele-11'))
+  ] : [
     {
       title: '8月 · 单人纯爱（主教）', pages: 48, cg: 12, price: 4.9, original: 9.9,
       cover: 'august', previews: ['friends', 'sakura', 'sky', 'light', 'blue', 'august']
@@ -21,9 +62,36 @@
       title: '11月 · 单人纯爱（观星）', pages: 42, cg: 10, price: 5.9, original: 10.9,
       cover: 'november', previews: ['blue', 'light', 'star', 'rose', 'night', 'november']
     }
-  ];
+  ].map(item => series([], item));
   const media = new URL('./media/sponsor/', document.currentScript.src);
   const image = key => new URL(key + '.webp', media).href;
+  let activeRole = '';
+  function showProducts() {
+    for (const button of root.querySelectorAll('#roles button')) {
+      button.setAttribute('aria-pressed', String(button.dataset.role === activeRole));
+    }
+    for (const group of products) {
+      const match = !activeRole || group.roles.includes(activeRole);
+      for (const item of group.items) {
+        item.node.hidden = !match || group.current !== item;
+      }
+    }
+    if (host.isConnected) section.dispatchEvent(new Event('sponsorvisibility'));
+  }
+
+  function renderRoles() {
+    for (const role of ['', '琪亚娜', '爱莉希雅', '塞西莉亚', '布洛妮娅', '德莉莎', '希儿']) {
+      const button = document.createElement('button');
+      button.dataset.role = role;
+      button.textContent = role || '全部';
+      button.onclick = () => {
+        if (activeRole === role) return;
+        activeRole = role;
+        showProducts();
+      };
+      $('#roles').append(button);
+    }
+  }
   let noticeTimer;
   function notify(message) {
     const notice = $('#notice');
@@ -42,11 +110,13 @@
       const line = document.createElement('div');
       line.className = 'cart-line';
       line.innerHTML = '<img alt=""><p></p><button class="remove">移除</button><button class="mini">购买</button>';
-      $('img', line).src = image(item.cover);
-      $('p', line).textContent = item.title;
+      if (item.cover) $('img', line).src = image(item.cover);
+      else $('img', line).remove();
+      $('p', line).textContent = item.label;
       $('.remove', line).onclick = item.toggleCart;
       $('.mini', line).onclick = () => {
         $('#basket').close();
+        item.reveal();
         item.checkout(true);
         item.node.scrollIntoView({behavior: motion, block: 'center'});
       };
@@ -76,38 +146,44 @@
     };
   }
 
-  function renderCard(item) {
+  function renderCard(item, group) {
     const node = $('#product').content.firstElementChild.cloneNode(true);
     item.node = node;
+    const names = group.roles.join(' × ');
+    item.label = names ? names + ' · ' + item.title : item.title;
+    item.reveal = () => {
+      if (!node.hidden) return;
+      if (activeRole && !group.roles.includes(activeRole)) activeRole = '';
+      group.current = item;
+      showProducts();
+    };
     const find = selector => $(selector, node);
     const track = find('.track');
-    const add = find('.add');
-    const pay = find('.pay');
     find('.info h3').textContent = item.title;
-    node.setAttribute('aria-label', item.title);
-    if (isLive) {
-      find('.pack-size').remove();
-      find('.price').textContent = '价格与规格见小店';
-      find('.channel + .channel').remove();
-      find('.channel h3').textContent = 'B 站小店';
-      const note = document.createElement('p');
-      note.textContent = '请在小店内确认大月下的商品规格和价格后再下单。';
-      find('.channel .row').after(note);
-      const shop = document.createElement('a');
-      shop.className = 'goto';
-      shop.href = data.sponsor.url;
-      shop.target = '_blank';
-      shop.rel = 'noopener noreferrer';
-      const button = find('.goto');
-      shop.append(...button.childNodes);
-      button.replaceWith(shop);
-    } else {
-      find('.pack-size').textContent = `${item.pages}p + ${item.cg}CG`;
-      find('.price strong span').textContent = item.price;
-      find('.price s').textContent = '¥' + item.original;
+    node.setAttribute('aria-label', item.label);
+    if (isLive) find('.pack-size').remove();
+    if (group.items.length > 1) {
+      const parts = find('.parts');
+      parts.hidden = false;
+      parts.querySelectorAll('button').forEach((button, index) => {
+        const part = group.items[index];
+        button.title = part.title;
+        button.setAttribute('aria-label', '切换到' + part.title);
+        button.setAttribute('aria-pressed', String(part === item));
+        button.onclick = () => {
+          part.reveal();
+          $('.parts [aria-pressed=true]', part.node).focus({preventScroll: true});
+        };
+      });
     }
-    find('.cover').dataset.src = image(item.cover);
-    find('.cover').alt = item.title + ' · 封面';
+    if (item.cover) {
+      find('.cover').dataset.src = image(item.cover);
+      find('.cover').alt = item.title + ' · 封面';
+    } else {
+      const hero = find('.hero');
+      hero.classList.add('placeholder');
+      hero.textContent = names;
+    }
 
     function updateArrows() {
       find('.left').hidden = track.scrollLeft < 2;
@@ -124,12 +200,57 @@
       const thumb = new Image();
       thumb.className = 'thumb';
       thumb.draggable = false;
-      thumb.alt = `${item.title} · 预览 ${index + 1}`;
+      thumb.alt = `${item.label} · 预览 ${index + 1}`;
+      thumb.decoding = 'async';
       thumb.onload = updateArrows;
       thumb.dataset.src = image(key);
+      if (key.startsWith('notes/')) {
+        thumb.width = 640;
+        thumb.height = 360;
+        // A thumbnail never exceeds 21% of the 1050px-wide card.
+        thumb.sizes = '221px';
+        const small = image(key.replace('notes/', 'notes/small/'));
+        thumb.dataset.srcset = `${small} 320w, ${thumb.dataset.src} 640w`;
+      }
       track.append(thumb);
     });
 
+    $('#products').append(node);
+    new ResizeObserver(updateArrows).observe(track);
+    if (isLive && !item.url) {
+      find('.pay').remove();
+      find('.price').textContent = '仅供预览';
+      find('.add').remove();
+      find('.buy').remove();
+      return;
+    }
+    setupCheckout(item, find, updateArrows);
+  }
+
+  function setupCheckout(item, find, updateArrows) {
+    const {node} = item;
+    const add = find('.add');
+    const pay = find('.pay');
+    if (isLive) {
+      find('.price').textContent = '价格与规格见小店';
+      find('.channel + .channel').remove();
+      find('.channel h3').textContent = 'B 站小店';
+      const note = document.createElement('p');
+      note.textContent = item.label + '，请在小店内确认规格和价格。';
+      find('.channel .row').after(note);
+      const shop = document.createElement('a');
+      shop.className = 'goto';
+      shop.href = item.url;
+      shop.target = '_blank';
+      shop.rel = 'noopener noreferrer';
+      const button = find('.goto');
+      shop.append(...button.childNodes);
+      button.replaceWith(shop);
+    } else {
+      find('.pack-size').textContent = `${item.pages}p + ${item.cg}CG`;
+      find('.price strong span').textContent = item.price;
+      find('.price s').textContent = '¥' + item.original;
+    }
     item.checkout = open => {
       find('.info').hidden = open;
       pay.hidden = !open;
@@ -155,8 +276,6 @@
     };
     add.onclick = item.toggleCart;
     add.title = '加入购物车';
-    $('#products').append(node);
-    new ResizeObserver(updateArrows).observe(track);
   }
 
   function syncTheme() {
@@ -264,6 +383,50 @@ header h2 {
   color: #ce4166;
   font: 700 13px/21px Arial;
 }
+#roles:not(:empty) {
+  display: flex;
+  container-type: inline-size;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 14px;
+}
+#roles button {
+  padding: .42em 1em;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: clamp(14px,1.8svh,17px);
+  border-radius: 40px;
+}
+#roles button[aria-pressed=true], #roles button:hover {
+  background: var(--badge);
+  color: var(--badge-ink);
+}
+.parts {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 100px;
+  padding: 2px;
+  gap: 2px;
+  color: var(--muted);
+}
+.parts button {
+  border-radius: 99px;
+  font: 700 clamp(13px,1.5cqw,16px)/1 Arial;
+  min-width: 4.5cqw;
+  min-height: 3.6cqw;
+}
+.parts button[aria-pressed=true] {
+  background: var(--badge);
+  color: var(--badge-ink);
+}
+.parts .ico {
+  width: 1.9cqw;
+  height: 1.9cqw;
+  color: var(--pink);
+}
 #products {
   display: grid;
   container-type: inline-size;
@@ -293,6 +456,29 @@ article {
   height: 100%;
   object-fit: cover;
   inset: 0;
+}
+.placeholder {
+  display: grid;
+  place-items: center;
+  padding-right: 7%;
+  font-size: 2.85cqw;
+  font-weight: 650;
+  letter-spacing: .08em;
+  color: color-mix(in srgb,var(--badge-ink) 65%,var(--ink));
+  background:
+    radial-gradient(ellipse at 10% 95%, #fb729926, transparent 64%),
+    radial-gradient(ellipse at 97% 0, #c19bea22, transparent 66%),
+    linear-gradient(125deg, var(--badge), var(--panel));
+}
+.placeholder::before {
+  content: '';
+  position: absolute;
+  width: 58%;
+  aspect-ratio: 2.5;
+  border: 1px solid #fb729940;
+  border-radius: 50%;
+  rotate: -16deg;
+  margin-right: 7%;
 }
 .details {
   position: relative;
@@ -672,6 +858,17 @@ header {
     color: var(--pink);
   }
 }
+@media(pointer:coarse) {
+  #roles button {
+    font-size: 2.65cqw;
+    padding: .48em .7em;
+  }
+  .parts button {
+    min-width: 5.3cqw;
+    min-height: 4.6cqw;
+    font-size: 2cqw;
+  }
+}
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {
     animation: none!important;
@@ -706,6 +903,7 @@ header {
       </svg>
 
       <header><h2><svg class="brand" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="10" width="35" height="30" rx="7" fill="#ffb4c9" transform="rotate(-12 19 25)"/><rect x="9" y="12" width="34" height="30" rx="7" fill="var(--pink)" stroke="#fff8fa" stroke-width="2"/><circle cx="19" cy="22" r="3.2" fill="white"/><path d="m14 35 7-7 4 4 7-9 7 12Z" fill="white"/><path d="M37 0Q38 9 47 10Q38 11 37 20Q36 11 27 10Q36 9 37 0" fill="#ff9cb9" stroke="#fff8fa" stroke-width="1.5"/></svg>赞助原图</h2><button class="basket" id="openCart"><svg class="ico"><use href="#cart"/></svg>购物车<span class="count">0</span></button></header>
+      <div id="roles" role="group" aria-label="按角色筛选"></div>
       <section id="products" aria-label="原图合集"></section>
 
 
@@ -717,7 +915,12 @@ header {
       <div class="strip"><div class="track" tabindex="0" role="group" aria-label="左右滑动浏览预览图"></div>
       <div class="edge left" hidden><button class="round" aria-label="向左查看更多" title="向左查看更多"><svg class="ico"><use href="#next"/></svg></button></div>
       <div class="edge right"><button class="round" aria-label="向右查看更多" title="向右查看更多"><svg class="ico"><use href="#next"/></svg></button></div></div>
-      <div><h3></h3><span class="pack-size"></span></div>
+      <div><div class="row"><h3></h3>
+      <div class="parts" role="group" aria-label="切换关联作品" hidden>
+        <button>01</button>
+        <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m8.5 15.5 7-7M10 7l3-3a5 5 0 0 1 7 7l-3 3M14 17l-3 3a5 5 0 0 1-7-7l3-3"/></svg>
+        <button>02</button>
+      </div></div><span class="pack-size"></span></div>
       <div class="actions"><div class="price"><strong><small>¥</small><span style="font:inherit"></span></strong><span>入会价</span><s></s></div><button class="add" aria-label="加入购物车" aria-pressed="false"><svg class="ico"><use href="#plus"/></svg></button><button class="buy">立即购买</button></div>
       </div>
       <div class="view pay" hidden>
@@ -740,7 +943,11 @@ header {
       const box = basket.getBoundingClientRect();
       if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) basket.close();
     };
-    products.forEach(renderCard);
+    if (isLive) renderRoles();
+    for (const group of products) {
+      group.items.forEach(item => renderCard(item, group));
+    }
+    showProducts();
     syncTheme();
     new MutationObserver(syncTheme).observe(document.body, {attributes: true, attributeFilter: ['class']});
     section.prepend(host);
