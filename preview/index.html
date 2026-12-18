@@ -10,7 +10,7 @@
     <meta name="description" content="赞助原图交互预览，可滑动查看附图。价格和购买流程仅作演示。" />
     <link rel="icon" href="../assets/profile/avatar.webp" type="image/webp" />
     <link rel="stylesheet" href="../styles.css" />
-    <link rel="stylesheet" href="./preview.css" />
+    <link rel="stylesheet" href="./preview.css?v=sheet-edges" />
   </head>
   <body>
     <div class="load-marker" role="progressbar" aria-label="当前模块图片加载进度" aria-valuenow="0">
@@ -50,6 +50,13 @@
     </header>
 
     <main id="top" tabindex="-1">
+      <a class="turn-hint" id="previousSheet" hidden>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M8 15V2M3 7l5-5 5 5"/>
+        </svg>
+        <span class="wheel-label">上滑加载到</span><span class="touch-label">下拉加载到</span>
+        <strong id="previousTitle"></strong>
+      </a>
       <section id="direct" data-sheet hidden aria-label="作品展示">
         <section class="hero hero-cover" aria-labelledby="heroTitle">
           <div class="hero-cover-pin">
@@ -166,6 +173,6 @@
 
     <script src="../portfolio-data.js"></script>
     <script src="./app.js"></script>
-    <script src="./modules.js"></script>
+    <script src="./modules.js?v=sheet-edges"></script>
   </body>
 </html>

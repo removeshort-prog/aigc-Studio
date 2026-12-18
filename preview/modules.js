@@ -3,6 +3,8 @@
   const tabs = [...document.querySelectorAll(".nav a")];
   const main = qs("#top");
   const marker = qs(".load-marker");
+  // Commissions are opt-in, outside the browsing loop.
+  const browsing = ["direct", "style-showcase", "sponsor"];
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const scripts = new Map();
   let current;
@@ -40,7 +42,6 @@
     const draw = now => {
       const t = duration ? clampRange((now - start) / duration, 0, 1) : 1;
       displayed = from + (percent - from) * (1 - (1 - t) ** 2);
-      marker.style.setProperty("--progress", displayed + "%");
       qs("#railValue").textContent = Math.floor(displayed);
       qs("#railStatus").textContent = t === 1 ? status : "Updating...";
       if (t < 1) progressFrame = requestAnimationFrame(draw);
@@ -105,9 +106,10 @@
     const index = sheets.findIndex(sheet => sheet.id === id);
     if (index < 0) return openSheet("sponsor");
     const page = sheets[index];
-    // Commissions are opt-in; only the three browsing sheets turn into one another.
-    const next = { direct: "style-showcase", "style-showcase": "sponsor", sponsor: "direct" }[id];
-    const sheet = {id, next, armed: false, urls: new Set(), done: 0, failed: false};
+    const position = browsing.indexOf(id);
+    const previous = position < 0 ? null : browsing.at(position - 1);
+    const next = position < 0 ? null : browsing[(position + 1) % browsing.length];
+    const sheet = {id, previous, next, armed: false, urls: new Set(), done: 0, failed: false};
     const switching = current?.id !== id;
     current = sheet;
     observer?.disconnect();
@@ -123,6 +125,12 @@
     qs(".nav").style.setProperty("--selected", index * 100 + "%");
     document.body.dataset.page = id;
     marker.hidden = id === "custom";
+    const previousLink = qs("#previousSheet");
+    previousLink.hidden = !previous;
+    if (previous) {
+      previousLink.href = "#" + previous;
+      qs("#previousTitle").textContent = document.getElementById(previous).getAttribute("aria-label");
+    }
     qs("#nextSheet").href = next ? "#" + next : "#top";
     qs("#nextTitle").textContent = next
       ? "下一页 · " + document.getElementById(next).getAttribute("aria-label")
@@ -132,8 +140,9 @@
       window.scrollTo(0, 0);
       if (main.contains(document.activeElement)) main.focus({ preventScroll: true });
     }
-    bottomSince = null;
+    topSince = bottomSince = null;
     wheelDistance = null;
+    touch = null;
     updateEdges();
 
     try {
@@ -212,23 +221,26 @@
   });
 
   // A scroll that reaches the edge cannot turn the sheet. Require a separate
-  // wheel burst or a touch that starts at the bottom, not trackpad momentum.
+  // wheel burst or a touch that starts at that edge, not trackpad momentum.
+  let topSince = null;
   let bottomSince = null;
   let lastWheel = -Infinity;
   let lastDelta = 0;
   let wheelDistance = 0;
   let touch;
-  function atBottom() {
-    return window.scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
-  }
   function updateEdges() {
-    const bottom = atBottom() && main.getAttribute("aria-busy") === "false";
-    if (!bottom) bottomSince = null;
-    else if (bottomSince === null) bottomSince = performance.now();
+    // Position follows reading, independently of the current batch of images.
+    const range = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    const ratio = range ? clampRange(scrollY / range, 0, 1) : 0;
+    marker.style.setProperty("--scroll", ratio);
     document.body.classList.toggle("at-top", scrollY < 10);
-    if (bottom && scrollY > 2) current.armed = true;
+    const ready = main.getAttribute("aria-busy") === "false" && current.next;
+    topSince = ready && scrollY <= 2 ? topSince ?? performance.now() : null;
+    bottomSince = ready && scrollY >= range - 3 ? bottomSince ?? performance.now() : null;
+    if (bottomSince !== null && scrollY > 2) current.armed = true;
   }
-  function requestTurn() {
+  function requestTurn(direction) {
+    if (direction < 0) return navigate(current.previous);
     // A tall phone viewport can fit all three cards without scrolling. In that
     // case the first gesture arms the edge instead of loading another sheet.
     if (current.armed) navigate(current.next);
@@ -240,46 +252,57 @@
     }
   }
   function canTurn(event) {
-    return current.next && bottomSince !== null && atBottom() && !event.defaultPrevented &&
+    return (topSince !== null || bottomSince !== null) && !event.defaultPrevented &&
       !document.querySelector("dialog[open]") &&
-      !qs("#sponsorCards")?.shadowRoot.querySelector("dialog[open]") &&
+      !qs("#sponsorCards")?.shadowRoot?.querySelector("dialog[open]") &&
       !event.composedPath().some(node => node.matches?.("input,textarea,select,dialog,.track,[contenteditable]"));
   }
   window.addEventListener("scroll", updateEdges, {passive: true});
   window.addEventListener("resize", updateEdges);
+  new ResizeObserver(updateEdges).observe(main);
   window.addEventListener("wheel", event => {
     const now = event.timeStamp;
     const gap = now - lastWheel;
-    if (gap > 180) {
+    const direction = Math.sign(event.deltaY);
+    const delta = Math.abs(event.deltaY);
+    const since = direction < 0 ? topSince : bottomSince;
+    const reversed = direction !== Math.sign(lastDelta);
+    if (gap > 180 || reversed) {
       // A decreasing tail is still inertia, even if painting delayed an event.
-      const tail = gap < 1000 && event.deltaY > 0 && event.deltaY < lastDelta;
-      wheelDistance = !tail && canTurn(event) && now - bottomSince > 210 ? 0 : null;
+      const tail = !reversed && gap < 1000 && delta < Math.abs(lastDelta);
+      wheelDistance = !tail && since !== null && now - since > 210 ? 0 : null;
     }
     lastWheel = now;
     lastDelta = event.deltaY;
-    if (!canTurn(event) || event.deltaY <= 0 || Math.abs(event.deltaX) >= event.deltaY ||
-        event.ctrlKey || event.metaKey || event.shiftKey) {
+    if (wheelDistance === null) return;
+    if (since === null || !canTurn(event) || Math.abs(event.deltaX) >= delta ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
       wheelDistance = null;
       return;
     }
-    if (wheelDistance === null) return;
-    wheelDistance += event.deltaY * [1,16,innerHeight][event.deltaMode];
+    wheelDistance += delta * [1,16,innerHeight][event.deltaMode];
     if (wheelDistance >= 48) {
       wheelDistance = null;
-      requestTurn();
+      requestTurn(direction);
     }
   }, {passive: true});
   window.addEventListener("touchstart", event => {
-    touch = event.touches.length === 1 && canTurn(event) ? event.touches[0] : null;
+    touch = event.touches.length === 1 && canTurn(event)
+      ? {start: event.touches[0], topSince, bottomSince} : null;
   }, {passive: true});
   window.addEventListener("touchcancel", () => { touch = null; });
   window.addEventListener("touchend", event => {
-    const start = touch;
+    const gesture = touch;
     touch = null;
-    if (!start || !canTurn(event)) return;
+    if (!gesture || !canTurn(event)) return;
+    const {start} = gesture;
     const end = event.changedTouches[0];
     const distance = start.screenY - end.screenY;
-    if (distance >= 48 && distance > Math.abs(end.screenX - start.screenX) * 1.5) requestTurn();
+    if (Math.abs(distance) < 48 || Math.abs(distance) <= Math.abs(end.screenX - start.screenX) * 1.5) return;
+    const sameEdge = distance < 0
+      ? topSince !== null && gesture.topSince === topSince
+      : bottomSince !== null && gesture.bottomSince === bottomSince;
+    if (sameEdge) requestTurn(Math.sign(distance));
   }, {passive: true});
 
   openSheet(location.hash.slice(1) || "sponsor");

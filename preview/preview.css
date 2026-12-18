@@ -93,14 +93,17 @@ body:not(.at-top) .topbar .brand, body:not(.at-top) .topbar .top-actions {
 #top .hero-cover {
   width: calc(100% + 2 * var(--sheet-gutter));
   margin-left: calc(-1 * var(--sheet-gutter));
+  margin-top: calc(var(--topbar-h) + 40px);
 }
 
 /* Only a floating readout: no track, background or reserved column. */
 .load-marker {
-  --progress: 0%;
+  --scroll: 0;
+  --start: calc(var(--topbar-h) + 12px);
   position: fixed;
   z-index: 12;
-  top: clamp(calc(var(--topbar-h) + 12px), calc(var(--progress) - 55px), calc(100% - 84px));
+  top: calc(var(--start) + (100% - var(--start) - 15px) * var(--scroll));
+  transform: translateY(calc(-100% * var(--scroll)));
   left: max(8px, env(safe-area-inset-left));
   pointer-events: none;
   color: #000;
@@ -135,7 +138,12 @@ body.is-dark .load-marker { color: #fff; }
   background: currentColor;
   box-shadow: 6px 0 currentColor;
 }
-/* Fit the turn link in the original bottom padding, without a second panel. */
+/* Only inset the text that shares the left edge with the floating readout. */
+#style-showcase .section-head, .nsfw-gallery-heading { padding-inline-start: 60px; }
+.nsfw-gallery-heading strong { font-size: 20px; }
+.nsfw-gallery-status { font-size: 15px; line-height: 1.6; }
+
+/* Turn links use the existing whitespace at the two edges of the sheet. */
 #galleryPanel, #top > #custom { padding-bottom: 0; }
 .turn-hint {
   display: inline-flex;
@@ -152,6 +160,17 @@ body.is-dark .load-marker { color: #fff; }
 .turn-hint:is(:hover, :focus-visible) { color: var(--ink); }
 .turn-hint svg { transition: transform .2s ease; }
 .turn-hint:hover svg { transform: translateY(2px); }
+#previousSheet {
+  position: absolute;
+  inset: calc(var(--topbar-h) + 2px) 0 auto;
+  margin-inline: auto;
+  width: max-content;
+  min-height: 36px;
+  z-index: 2;
+}
+#previousSheet[hidden], #previousSheet .touch-label { display: none; }
+#previousSheet strong { font-weight: 650; color: var(--ink); }
+#previousSheet:hover svg { transform: translateY(-2px); }
 body[data-page="custom"] .turn-hint svg { transform: rotate(180deg); }
 
 @media (max-width: 1050px) {
@@ -166,6 +185,10 @@ body[data-page="custom"] .turn-hint svg { transform: rotate(180deg); }
   .nav a { font-size: 13px; }
 }
 /* Larger tap targets without changing the four-tab or card layout. */
+@media (pointer: coarse) {
+  #previousSheet .wheel-label { display: none; }
+  #previousSheet .touch-label { display: inline; }
+}
 @media (pointer: coarse) and (min-width: 1051px) {
   :root { --topbar-h: 118px; }
   .nav { --tab: 158px; padding: 7px; }
@@ -176,6 +199,8 @@ body[data-page="custom"] .turn-hint svg { transform: rotate(180deg); }
   .top-actions { transform: scale(1.25); transform-origin: right; }
   .turn-hint { font-size: 24px; min-height: 82px; gap: 10px; }
   .turn-hint svg { width: 1em; height: 1em; }
+  #previousSheet { min-height: 54px; }
+  #top .hero-cover { margin-top: calc(var(--topbar-h) + 60px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .nav .nav-pill, .turn-hint svg { transition: none; }
