@@ -1,4 +1,6 @@
 (() => {
+  // Both the site root and /preview/ use the same lazy sheet modules.
+  const moduleBase = new URL(".", document.currentScript.src);
   const sheets = [...document.querySelectorAll("[data-sheet]")];
   const tabs = [...document.querySelectorAll(".nav a")];
   const main = qs("#top");
@@ -19,7 +21,7 @@
   function loadScript(src) {
     if (!scripts.has(src)) {
       const script = document.createElement("script");
-      script.src = src;
+      script.src = new URL(src, moduleBase).href;
       scripts.set(src, new Promise((resolve, reject) => {
         script.onload = resolve;
         script.onerror = () => {
@@ -95,6 +97,9 @@
       for (const {isIntersecting, target} of entries) {
         if (!isIntersecting) continue;
         source.unobserve(target);
+        if (isLive && typeof loadImageFavorite === "function") {
+          loadImageFavorite(target.closest(".masonry-card").querySelector(".masonry-favorite"));
+        }
         images.push(target.querySelector("img"));
       }
       loadImages(sheet, images);
@@ -135,7 +140,7 @@
     qs("#nextTitle").textContent = next
       ? "下一页 · " + document.getElementById(next).getAttribute("aria-label")
       : "回到顶部";
-    document.title = page.getAttribute("aria-label") + " · removeshort AIGC Studio · 预览";
+    document.title = page.getAttribute("aria-label") + " · removeshort AIGC Studio" + (isLive ? "" : " · 预览");
     if (switching) {
       window.scrollTo(0, 0);
       if (main.contains(document.activeElement)) main.focus({ preventScroll: true });
@@ -147,7 +152,7 @@
 
     try {
       if (id === "sponsor") {
-        await loadScript("./cards.js");
+        await loadScript("./cards.js?v=live-moon");
         if (sheet !== current) return;
         const root = qs("#sponsorCards").shadowRoot;
         loadImages(sheet, root.querySelectorAll("img[data-src]"));
@@ -158,7 +163,7 @@
       } else {
         const panel = qs("#galleryPanel");
         if (panel.parentElement !== page) page.appendChild(panel);
-        await Promise.all([loadScript("../generated-gallery.js?v=style-caption"), loadScript("./gallery.js?v=style-caption")]);
+        await Promise.all([loadScript("../generated-gallery.js?v=style-caption"), loadScript("./gallery.js?v=live-moon")]);
         if (sheet !== current) return;
         if (!applyGalleryFilter) {
           applyGalleryFilter = renderDirectGallery();

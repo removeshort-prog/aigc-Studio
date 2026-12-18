@@ -166,7 +166,7 @@ function directGroupEntries(group) {
   const items = cover?.src ? [cover, ...samples] : samples;
   return items.map(entry => ({
     ...entry,
-    src: entry.src.replace(/^\.\/assets\//, "../assets/"),
+    src: isLive ? entry.src : entry.src.replace(/^\.\/assets\//, "../assets/"),
   }));
 }
 
@@ -350,8 +350,14 @@ function renderDirectGallery() {
     if (isFavorited) favorite.setAttribute("aria-label", `已收藏 ${title}`);
     favorite.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C10.8 19.8 3 15.5 3 9.6C3 6.5 5.25 4.2 8.1 4.2C9.85 4.2 11.2 5.1 12 6.4C12.8 5.1 14.15 4.2 15.9 4.2C18.75 4.2 21 6.5 21 9.6C21 15.5 13.2 19.8 12 21Z"></path></svg><strong>--</strong>`;
     if (favorite.getAttribute("aria-pressed") === "true") favorite.classList.add("is-favorited");
-    // The public preview never sends favorite counts to the live service.
-    favorite.disabled = true;
+    if (isLive && typeof favoriteImage === "function") {
+      favorite.addEventListener("click", event => {
+        event.stopPropagation();
+        favoriteImage(favorite);
+      });
+    } else {
+      favorite.disabled = true;
+    }
     card.appendChild(favorite);
     card.addEventListener("click", () => {
       openImage(entry, title);

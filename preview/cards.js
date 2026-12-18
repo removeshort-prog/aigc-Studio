@@ -6,21 +6,24 @@
   const $ = (selector, parent = root) => parent.querySelector(selector);
   const motion = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
   const cart = new Set();
-  const products = [
+  const moon = {
+    title: '9月 · 单人纯爱（大月下）',
+    cover: 'moon0', previews: ['moon1', 'moon2', 'moon3']
+  };
+  // Only the approved set is live. Sample prices and sizes belong to the demo.
+  const products = isLive ? [moon] : [
     {
       title: '8月 · 单人纯爱（主教）', pages: 48, cg: 12, price: 4.9, original: 9.9,
       cover: 'august', previews: ['friends', 'sakura', 'sky', 'light', 'blue', 'august']
     },
-    {
-      title: '9月 · 单人纯爱（大月下）', pages: 36, cg: 8, price: 6.9, original: 11.9,
-      cover: 'moon0', previews: ['moon1', 'moon2', 'moon3']
-    },
+    { ...moon, pages: 36, cg: 8, price: 6.9, original: 11.9 },
     {
       title: '11月 · 单人纯爱（观星）', pages: 42, cg: 10, price: 5.9, original: 10.9,
       cover: 'november', previews: ['blue', 'light', 'star', 'rose', 'night', 'november']
     }
   ];
-  const image = key => `./media/sponsor/${key}.webp`;
+  const media = new URL('./media/sponsor/', document.currentScript.src);
+  const image = key => new URL(key + '.webp', media).href;
   let noticeTimer;
   function notify(message) {
     const notice = $('#notice');
@@ -82,9 +85,27 @@
     const pay = find('.pay');
     find('.info h3').textContent = item.title;
     node.setAttribute('aria-label', item.title);
-    find('.pack-size').textContent = `${item.pages}p + ${item.cg}CG`;
-    find('.price strong span').textContent = item.price;
-    find('.price s').textContent = '¥' + item.original;
+    if (isLive) {
+      find('.pack-size').remove();
+      find('.price').textContent = '价格与规格见小店';
+      find('.channel + .channel').remove();
+      find('.channel h3').textContent = 'B 站小店';
+      const note = document.createElement('p');
+      note.textContent = '请在小店内确认大月下的商品规格和价格后再下单。';
+      find('.channel .row').after(note);
+      const shop = document.createElement('a');
+      shop.className = 'goto';
+      shop.href = data.sponsor.url;
+      shop.target = '_blank';
+      shop.rel = 'noopener noreferrer';
+      const button = find('.goto');
+      shop.append(...button.childNodes);
+      button.replaceWith(shop);
+    } else {
+      find('.pack-size').textContent = `${item.pages}p + ${item.cg}CG`;
+      find('.price strong span').textContent = item.price;
+      find('.price s').textContent = '¥' + item.original;
+    }
     find('.cover').dataset.src = image(item.cover);
     find('.cover').alt = item.title + ' · 封面';
 
@@ -118,7 +139,7 @@
     find('.buy').onclick = () => item.checkout(true);
     find('.back').onclick = () => item.checkout(false);
     node.onkeydown = event => { if (event.key === 'Escape' && !pay.hidden) item.checkout(false); };
-    for (const link of node.querySelectorAll('.goto')) {
+    for (const link of node.querySelectorAll('button.goto')) {
       link.onclick = () => notify(`预览模式：${link.dataset.store} 暂未接入，不会发起支付。`);
     }
     item.toggleCart = () => {
@@ -438,6 +459,20 @@ article {
 }
 .channel+.channel {
   border-top: 1px solid var(--line);
+}
+.channel:only-child {
+  height: 100%;
+  gap: 2.4cqw;
+}
+.channel p, .price:not(:has(strong)) {
+  color: var(--muted);
+  font-size: clamp(12px,1.55cqw,16px);
+}
+a.goto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
 }
 .channel h3 {
   line-height: 1.3;

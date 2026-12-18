@@ -1,4 +1,5 @@
 const data = window.PORTFOLIO_DATA;
+const isLive = document.documentElement.hasAttribute("data-live");
 const qs = (selector) => document.querySelector(selector);
 const clampRange = (value, min, max) => Math.min(max, Math.max(min, value));
 const el = (tag, className, text) => {
@@ -11,7 +12,8 @@ const el = (tag, className, text) => {
 function initProfile() {
   qs("#profileName").textContent = data.profile.name;
   qs("#profileSummary").textContent = data.profile.summary;
-  renderPlatformLinks();
+  if (isLive && typeof renderLivePlatformLinks === "function") renderLivePlatformLinks();
+  else renderPlatformLinks();
 }
 
 function renderPlatformLinks() {

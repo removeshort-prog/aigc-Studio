@@ -1,8 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-live>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Keep the same horizontal product rows in desktop and phone browsers. -->
+    <meta name="viewport" content="width=1280" />
+    <meta name="referrer" content="no-referrer" />
     <title>removeshort AIGC Studio</title>
     <meta
       name="description"
@@ -10,54 +12,13 @@
     />
     <link rel="icon" href="./assets/profile/avatar.webp" type="image/webp" />
     <link rel="stylesheet" href="./styles.css?v=20260918-custom-notice" />
+    <link rel="stylesheet" href="./preview/preview.css?v=live-moon" />
   </head>
-  <body class="is-entry-locked">
-    <div
-      class="entry-gate"
-      id="entryGate"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="entryGateTitle"
-      aria-describedby="entryGateStatus"
-      aria-busy="true"
-    >
-      <div class="entry-gate-grid" aria-hidden="true"></div>
-      <div class="entry-gate-corner entry-gate-corner-top" aria-hidden="true">AIGC / 001</div>
-      <div class="entry-gate-corner entry-gate-corner-bottom" aria-hidden="true">VISUAL ARCHIVE</div>
-
-      <div class="entry-gate-content">
-        <p class="entry-gate-kicker">removeshort AIGC Studio</p>
-        <h1 id="entryGateTitle">正在连接<span>作品图库</span></h1>
-
-        <div class="entry-link-map" aria-hidden="true">
-          <span class="entry-link-node entry-link-node-origin">R</span>
-          <span class="entry-link-line"><i></i></span>
-          <span class="entry-link-node entry-link-node-gallery">HF</span>
-        </div>
-
-        <div class="entry-progress" aria-hidden="true">
-          <span class="entry-progress-track"><i id="entryProgressBar"></i></span>
-          <strong id="entryProgressValue">08%</strong>
-        </div>
-
-        <div class="entry-status" id="entryGateStatus" aria-live="polite">
-          <span class="entry-status-mark" aria-hidden="true"></span>
-          <span>
-            <strong id="entryStatusTitle">正在初始化视觉档案</strong>
-            <small id="entryStatusDetail">准备读取远程作品索引</small>
-          </span>
-        </div>
-
-        <button class="entry-button" id="entryButton" type="button" hidden disabled>
-          <span>进入作品站</span>
-          <span aria-hidden="true">↗</span>
-        </button>
-      </div>
-
-      <p class="entry-gate-signature" aria-hidden="true">我思故汝永存</p>
+  <body>
+    <div class="load-marker" role="progressbar" aria-label="当前模块图片加载进度" aria-valuenow="0">
+      <strong><span id="railValue">0</span><small>%</small></strong>
+      <span id="railStatus">Updating...</span>
     </div>
-
-    <div class="layout-rail" aria-hidden="true"></div>
 
     <header class="topbar">
       <a class="brand" href="#top" aria-label="回到顶部">
@@ -69,14 +30,15 @@
       </a>
 
       <nav class="nav" aria-label="站点导航">
+        <span class="nav-pill" aria-hidden="true"></span>
         <a href="#direct">作品展示</a>
-        <a href="#direct" id="styleNavLink">画风展示</a>
+        <a href="#style-showcase" id="styleNavLink">画风展示</a>
         <a href="#sponsor">赞助原图</a>
         <a href="#custom">定制委托</a>
       </nav>
 
       <div class="top-actions">
-        <button class="icon-btn search-toggle" id="focusPrompt" type="button" aria-label="定位灵感输入">
+        <button class="icon-btn search-toggle" id="focusPrompt" type="button" aria-label="浏览作品">
           <span class="search-glyph"></span>
         </button>
         <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="切换亮暗色主题">
@@ -89,79 +51,72 @@
       </div>
     </header>
 
-    <main id="top">
-      <section class="hero hero-cover" aria-labelledby="heroTitle">
-        <div class="hero-cover-pin">
-          <div class="hero-motion-stage" aria-label="滚动作品与画风展示">
-            <div class="hero-marquee-row is-works" aria-label="视频作品">
-              <div class="hero-marquee-track" id="heroWorksTrack"></div>
+    <main id="top" tabindex="-1">
+      <a class="turn-hint" id="previousSheet" hidden>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M8 15V2M3 7l5-5 5 5"/>
+        </svg>
+        <span class="wheel-label">上滑加载到</span><span class="touch-label">下拉加载到</span>
+        <strong id="previousTitle"></strong>
+      </a>
+      <section id="direct" data-sheet hidden aria-label="作品展示">
+        <section class="hero hero-cover" aria-labelledby="heroTitle">
+          <div class="hero-cover-pin">
+            <div class="hero-motion-stage" aria-label="滚动作品展示">
+              <div class="hero-marquee-row is-works" aria-label="视频作品">
+                <div class="hero-marquee-track" id="heroWorksTrack"></div>
+              </div>
+              <div class="hero-marquee-row is-styles" aria-label="更多作品">
+                <div class="hero-marquee-track" id="heroStylesTrack"></div>
+              </div>
             </div>
-            <div class="hero-marquee-row is-styles" aria-label="画风展示">
-              <div class="hero-marquee-track" id="heroStylesTrack"></div>
-            </div>
-          </div>
-          <div class="hero-cover-overlay" aria-hidden="true"></div>
+            <div class="hero-cover-overlay" aria-hidden="true"></div>
 
-          <div class="hero-cover-content">
-            <p class="hero-brandline" id="profileName">removeshort / AIGC Studio</p>
-            <h1 id="heroTitle"><span>你负责想象，</span><span>我负责绘制。</span></h1>
-            <p class="hero-intro" id="profileSummary">二次元视觉创作、画风选择与定制委托。</p>
-            <div class="hero-actions" aria-label="首要入口">
-              <a class="hero-action hero-action-primary" href="#direct"><span>查看作品</span><b aria-hidden="true">→</b></a>
-              <a class="hero-action hero-action-secondary" href="#custom"><span>发起定制</span><b aria-hidden="true">→</b></a>
+            <div class="hero-cover-content">
+              <p class="hero-brandline" id="profileName">removeshort / AIGC Studio</p>
+              <h1 id="heroTitle"><span>你负责想象，</span><span>我负责绘制。</span></h1>
+              <p class="hero-intro" id="profileSummary">二次元视觉创作、画风选择与定制委托。</p>
+              <div class="hero-actions" aria-label="首要入口">
+                <a class="hero-action hero-action-primary" href="#galleryPanel"><span>查看作品</span><b aria-hidden="true">→</b></a>
+              </div>
             </div>
-          </div>
 
-          <div class="hero-statusbar">
-            <div class="hero-metrics" aria-label="站点数据">
-              <span><strong id="heroVideoCount">000</strong><small>视频作品</small></span>
-              <span><strong id="heroStyleCount">000</strong><small>画风展示</small></span>
-              <span class="hero-sync"><i aria-hidden="true"></i><strong>LIVE</strong><small>图库同步</small></span>
+            <div class="hero-statusbar">
+              <div class="hero-metrics" aria-label="站点数据">
+                <span><strong id="heroVideoCount">000</strong><small>视频作品</small></span>
+                <span><strong id="heroStyleCount">000</strong><small>画风展示</small></span>
+                <span class="hero-sync"><i aria-hidden="true"></i><strong>LIVE</strong><small>图库同步</small></span>
+              </div>
+              <div class="hero-platforms" id="platformLinks" aria-label="平台链接"></div>
+              <a class="hero-scroll" href="#galleryPanel"><span>继续浏览</span><b aria-hidden="true">↓</b></a>
             </div>
-            <div class="hero-platforms" id="platformLinks" aria-label="平台链接"></div>
-            <a class="hero-scroll" href="#direct"><span>继续浏览</span><b aria-hidden="true">↓</b></a>
           </div>
-        </div>
+        </section>
+
+        <section class="section section-tight" id="galleryPanel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" id="galleryLabel">Works</p>
+              <div class="gallery-title-line">
+                <h2 id="galleryTitle">作品展示</h2>
+                <span class="gallery-live-count"><b id="galleryCount">000</b><em>WORKS</em></span>
+              </div>
+              <div class="style-caption" lang="en">
+                <p class="style-revision" hidden>// Last updated <time id="styleUpdated"></time></p>
+                <p>Art Styles I appreciate</p>
+              </div>
+            </div>
+            <p class="section-note" id="galleryNote"></p>
+          </div>
+          <div class="gallery-toolbar" id="galleryFilters" aria-label="图片分类"></div>
+          <div class="masonry-gallery" id="directGallery"></div>
+        </section>
       </section>
 
-      <section class="section section-tight" id="direct">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Gallery</p>
-            <div class="gallery-title-line">
-              <h2>图片类</h2>
-              <span class="gallery-live-count"><b id="galleryCount">000</b><em>WORKS</em></span>
-            </div>
-          </div>
-          <p class="section-note">
-            视频作品、数字艺术类和画风展示会自动读取文件夹，按原图比例进入瀑布流。
-          </p>
-        </div>
-        <div class="gallery-toolbar" id="galleryFilters" aria-label="图片分类"></div>
-        <div class="masonry-gallery" id="directGallery"></div>
-      </section>
+      <section id="style-showcase" data-sheet hidden aria-label="画风展示"></section>
+      <section id="sponsor" class="section" data-sheet hidden aria-label="赞助原图"></section>
 
-      <section class="section" id="sponsor">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Original Files</p>
-            <h2>赞助原图</h2>
-          </div>
-          <p class="section-note">
-            在这里挑选喜欢的原图与合集，前往 B 站小店查看详情。
-          </p>
-        </div>
-        <div class="studio-shop" id="studioShop" aria-label="小店商品">
-          <div class="shop-product-grid" id="shopProducts"></div>
-          <div class="shop-empty" id="shopEmpty" hidden>
-            <p>商品暂未加载，可前往 B 站小店查看。</p>
-            <a id="shopEmptyLink" href="https://b23.tv/BSEW8Cw" target="_blank" rel="noopener noreferrer">前往小店 ↗</a>
-          </div>
-          <button class="shop-load-more" id="shopLoadMore" type="button" aria-controls="shopProducts" hidden>展开更多商品 <span aria-hidden="true">↓</span></button>
-        </div>
-      </section>
-
-      <section class="section custom-section" id="custom">
+      <section id="custom" class="section custom-section" data-sheet hidden aria-label="定制委托">
         <div class="section-head">
           <div>
             <p class="eyebrow">Private Commission</p>
@@ -190,13 +145,14 @@
         <div class="custom-grid" id="customGrid"></div>
       </section>
 
-      <section class="about-section" id="about">
-        <p class="eyebrow">About</p>
-        <h2>这是一个持续更新的个人 AIGC 视觉站。</h2>
-        <p>
-          作品集中的图像主要作为风格、构图和完成度参考。定制前可以先选择接近目标的画风，再沟通角色数量、画面比例、服装材质、背景复杂度和情绪氛围。
-        </p>
-      </section>
+      <p id="sheetError" role="alert" hidden>这个板块暂时无法加载，请检查网络后重试。<button type="button">重新加载</button></p>
+
+      <a class="turn-hint" id="nextSheet" href="#direct">
+        <span id="nextTitle">下一页 · 作品展示</span>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M8 1v13m-5-5 5 5 5-5"/>
+        </svg>
+      </a>
     </main>
 
     <dialog class="work-dialog" id="workDialog">
@@ -221,10 +177,10 @@
       </div>
     </dialog>
 
-    <script src="./portfolio-data.js?v=20260918-custom-notice"></script>
-    <script src="./generated-gallery.js?v=20260809-nsfw-gate"></script>
-    <script src="./generated-social-stats.js?v=20260806-cleanup"></script>
-    <script src="./generated-shop.js?v=20260918-products-pink"></script>
-    <script src="./app.js?v=20260918-custom-notice"></script>
+    <script src="./portfolio-data.js?v=live-moon"></script>
+    <script src="./generated-social-stats.js"></script>
+    <script src="./app.js?v=live-moon"></script>
+    <script src="./preview/app.js?v=live-moon"></script>
+    <script src="./preview/modules.js?v=live-moon"></script>
   </body>
 </html>
