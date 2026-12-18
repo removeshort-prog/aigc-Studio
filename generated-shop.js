@@ -24,8 +24,8 @@ window.GENERATED_SHOP = {
     "13309058",
     "13463488",
     "13334111",
-    "13529405",
     "40222721",
+    "13529405",
     "13508626",
     "40931162",
     "40708444",
@@ -186,16 +186,16 @@ window.GENERATED_SHOP = {
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=13334111&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
-      "id": "13529405",
-      "title": "25年11月虫虫集合",
-      "cover": "https://i0.hdslb.com/bfs/mall/mall/0a/9c/7f8af59cf6cf6eeebb9f4b30e35d81a3.png",
-      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=13529405&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
-    },
-    {
       "id": "40222721",
       "title": "26年1月蓝P赞助（非常清凉版）",
       "cover": "https://i0.hdslb.com/bfs/mall/mall/b5/4f/c3017c48fcfb82f70e64950d97c3ee5b.jpg",
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=40222721&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
+    },
+    {
+      "id": "13529405",
+      "title": "25年11月虫虫集合",
+      "cover": "https://i0.hdslb.com/bfs/mall/mall/0a/9c/7f8af59cf6cf6eeebb9f4b30e35d81a3.png",
+      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=13529405&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
       "id": "13508626",
@@ -276,5 +276,5 @@ window.GENERATED_SHOP = {
       "url": "https://www.bilibili.com/cheese/upower/cashier?navhide=1&mid=651921014&otype=up&oid=651921014&levels=10&prePage=cps&msource=cps_showcase_651921014"
     }
   ],
-  "updatedAt": "2026-12-18T05:57:02.956Z"
+  "updatedAt": "2026-12-18T17:51:00.301Z"
 };
