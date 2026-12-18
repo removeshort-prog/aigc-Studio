@@ -244,6 +244,13 @@ function renderDirectGallery() {
     entries.filter((item) => item.group.id === group.id).length,
   ]));
   setGalleryCounts(entries.length, groupCounts);
+  const updatedOn = window.GENERATED_GALLERY["style-showcase"]?.updatedOn;
+  const updated = qs("#styleUpdated");
+  if (updated && updatedOn) {
+    updated.dateTime = updatedOn;
+    updated.textContent = updatedOn;
+    updated.parentElement.hidden = false;
+  }
   animateMetrics(qs(".hero-metrics"));
   renderHeroMarquees(entries);
 
@@ -264,7 +271,7 @@ function renderDirectGallery() {
   nsfwSection.setAttribute("aria-labelledby", "nsfwSectionTitle");
   const nsfwHeading = el("div", "nsfw-gallery-heading");
   const nsfwHeadingCopy = el("div", "nsfw-gallery-copy");
-  const nsfwTitle = el("strong", "", "NSFW 内容");
+  const nsfwTitle = el("h2", "", "NSFW 内容");
   nsfwTitle.id = "nsfwSectionTitle";
   const nsfwStatus = el("p", "nsfw-gallery-status");
   nsfwStatus.id = "nsfwStatus";

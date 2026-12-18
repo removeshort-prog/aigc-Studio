@@ -17,11 +17,14 @@ function wait(milliseconds) {
   return new Promise((resolve) => setTimeout(resolve, milliseconds));
 }
 
-async function fetchWithRetry(url) {
+async function fetchWithRetry(url, timeout) {
   let lastError;
   for (let attempt = 1; attempt <= retries; attempt += 1) {
     try {
-      const response = await fetch(url, { headers: { "user-agent": "aigc-studio-pages-build" } });
+      const response = await fetch(url, {
+        headers: { "user-agent": "aigc-studio-pages-build" },
+        signal: timeout ? AbortSignal.timeout(timeout) : undefined,
+      });
       if (response.ok || (response.status >= 400 && response.status < 500 && response.status !== 429)) return response;
       lastError = new Error(`${response.status} ${response.statusText}`);
     } catch (error) {
@@ -43,6 +46,22 @@ async function fetchFiles() {
     .map((entry) => entry.path)
     .filter((filePath) => extensions.has(path.extname(filePath).toLowerCase()))
     .sort((a, b) => a.localeCompare(b, "zh-Hans-CN"));
+}
+
+// A folder commit changes with the art, unlike the Pages build timestamp.
+// Read it at build time so opening the preview adds no client-side requests.
+async function fetchStyleUpdate() {
+  try {
+    const url = `https://huggingface.co/api/spaces/${space}/tree/${revision}/assets/images?expand=true&recursive=false`;
+    const response = await fetchWithRetry(url, 8000);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const folders = await response.json();
+    const styles = folders.find(item => item.path === "assets/images/style-showcase");
+    const date = styles?.lastCommit?.date;
+    if (date) return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai" }).format(new Date(date));
+  } catch (error) {
+    console.warn("Style update date unavailable:", error.message);
+  }
 }
 
 function parseFile(filePath) {
@@ -74,8 +93,9 @@ function buildGroup(group, files) {
 }
 
 async function main() {
-  const files = await fetchFiles();
+  const [files, updatedOn] = await Promise.all([fetchFiles(), fetchStyleUpdate()]);
   const gallery = Object.fromEntries(groups.map((group) => [group, buildGroup(group, files)]));
+  if (updatedOn) gallery["style-showcase"].updatedOn = updatedOn;
   const sfwCount = groups.reduce((total, group) => total + (gallery[group].cover ? 1 : 0) + gallery[group].samples.filter((item) => item.rating === "sfw").length, 0);
   if (!sfwCount) throw new Error("No SFW images were found in Hugging Face.");
   await fs.writeFile(outputFile, `window.GENERATED_GALLERY = ${JSON.stringify(gallery, null, 2)};\n`, "utf8");

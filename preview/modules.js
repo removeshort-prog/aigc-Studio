@@ -158,7 +158,7 @@
       } else {
         const panel = qs("#galleryPanel");
         if (panel.parentElement !== page) page.appendChild(panel);
-        await Promise.all([loadScript("../generated-gallery.js"), loadScript("./gallery.js")]);
+        await Promise.all([loadScript("../generated-gallery.js?v=style-caption"), loadScript("./gallery.js?v=style-caption")]);
         if (sheet !== current) return;
         if (!applyGalleryFilter) {
           applyGalleryFilter = renderDirectGallery();

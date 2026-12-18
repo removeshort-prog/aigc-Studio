@@ -10,7 +10,7 @@
     <meta name="description" content="赞助原图交互预览，可滑动查看附图。价格和购买流程仅作演示。" />
     <link rel="icon" href="../assets/profile/avatar.webp" type="image/webp" />
     <link rel="stylesheet" href="../styles.css" />
-    <link rel="stylesheet" href="./preview.css?v=sheet-edges" />
+    <link rel="stylesheet" href="./preview.css?v=style-caption" />
   </head>
   <body>
     <div class="load-marker" role="progressbar" aria-label="当前模块图片加载进度" aria-valuenow="0">
@@ -99,6 +99,10 @@
                 <h2 id="galleryTitle">作品展示</h2>
                 <span class="gallery-live-count"><b id="galleryCount">000</b><em>WORKS</em></span>
               </div>
+              <div class="style-caption" lang="en">
+                <p class="style-revision" hidden>// Last updated <time id="styleUpdated"></time></p>
+                <p>Art Styles I’m Happy With</p>
+              </div>
             </div>
             <p class="section-note" id="galleryNote"></p>
           </div>
@@ -173,6 +177,6 @@
 
     <script src="../portfolio-data.js"></script>
     <script src="./app.js"></script>
-    <script src="./modules.js?v=sheet-edges"></script>
+    <script src="./modules.js?v=style-caption"></script>
   </body>
 </html>
