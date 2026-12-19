@@ -4,8 +4,8 @@ window.GENERATED_SHOP = {
     "42229983",
     "41935537",
     "41362324",
-    "12649806",
     "41141864",
+    "12649806",
     "42697144",
     "40931105",
     "12517138",
@@ -66,16 +66,16 @@ window.GENERATED_SHOP = {
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=41362324&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
-      "id": "12649806",
-      "title": "25年7月集合",
-      "cover": "https://i0.hdslb.com/bfs/mall/mall/08/68/52d8fedd4bb0985ad2d64028cca26195.png",
-      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=12649806&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
-    },
-    {
       "id": "41141864",
       "title": "26年6月蓝P赞助（超级清凉版）",
       "cover": "https://i0.hdslb.com/bfs/mall/mall/94/49/68b0d5796fb7ce280414f6f9405366f9.png",
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=41141864&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
+    },
+    {
+      "id": "12649806",
+      "title": "25年7月集合",
+      "cover": "https://i0.hdslb.com/bfs/mall/mall/08/68/52d8fedd4bb0985ad2d64028cca26195.png",
+      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=12649806&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
       "id": "42697144",
@@ -276,5 +276,5 @@ window.GENERATED_SHOP = {
       "url": "https://www.bilibili.com/cheese/upower/cashier?navhide=1&mid=651921014&otype=up&oid=651921014&levels=10&prePage=cps&msource=cps_showcase_651921014"
     }
   ],
-  "updatedAt": "2026-12-19T06:19:02.441Z"
+  "updatedAt": "2026-12-19T17:19:37.279Z"
 };
