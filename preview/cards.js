@@ -31,6 +31,7 @@
     series(['德莉莎'], release(8, '单人纯爱（主教）', 'theresa-08', 'covers/theresa-08', 2)),
     series(['德莉莎'], {
       title: '11月 · 观星',
+      url: shops[11],
       cover: 'covers/theresa-11',
       previews: ['notes/theresa-11-1', 'notes/theresa-11-2', 'notes/theresa-11-3']
     }),
