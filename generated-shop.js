@@ -19,8 +19,8 @@ window.GENERATED_SHOP = {
     "13273668",
     "13508657",
     "40426722",
-    "40426737",
     "42735607",
+    "40426737",
     "13309058",
     "13463488",
     "13334111",
@@ -156,16 +156,16 @@ window.GENERATED_SHOP = {
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=40426722&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
-      "id": "40426737",
-      "title": "26年2月蓝P赞助（超级清凉版）",
-      "cover": "https://i0.hdslb.com/bfs/mall/mall/5d/86/e5bf92d7a5f7c551a84d8bfa06d18d36.png",
-      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=40426737&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
-    },
-    {
       "id": "42735607",
       "title": "单角色100张图集蓝p赞助【爱莉 虫虫 塞西莉亚 德莉莎】",
       "cover": "https://i0.hdslb.com/bfs/mall/mall/4c/45/159938358f58c50a823d4b2ca46a2d6c.png",
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=42735607&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
+    },
+    {
+      "id": "40426737",
+      "title": "26年2月蓝P赞助（超级清凉版）",
+      "cover": "https://i0.hdslb.com/bfs/mall/mall/5d/86/e5bf92d7a5f7c551a84d8bfa06d18d36.png",
+      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=40426737&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
       "id": "13309058",
@@ -276,5 +276,5 @@ window.GENERATED_SHOP = {
       "url": "https://www.bilibili.com/cheese/upower/cashier?navhide=1&mid=651921014&otype=up&oid=651921014&levels=10&prePage=cps&msource=cps_showcase_651921014"
     }
   ],
-  "updatedAt": "2026-12-20T08:24:32.927Z"
+  "updatedAt": "2026-12-20T14:45:14.754Z"
 };
