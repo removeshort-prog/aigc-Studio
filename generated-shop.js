@@ -14,8 +14,8 @@ window.GENERATED_SHOP = {
     "40222148",
     "12852155",
     "40538952",
-    "13037374",
     "40538932",
+    "13037374",
     "13273668",
     "13508657",
     "40426722",
@@ -126,16 +126,16 @@ window.GENERATED_SHOP = {
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=40538952&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
-      "id": "13037374",
-      "title": "赞助：25年9月图集合",
-      "cover": "https://i0.hdslb.com/bfs/mall/mall/ba/0b/fccba1c2e7e179cd947bef78f58bf6fe.png",
-      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=13037374&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
-    },
-    {
       "id": "40538932",
       "title": "26年3月图集合",
       "cover": "https://i0.hdslb.com/bfs/mall/mall/9d/84/a13ffeda7f76f50e9b6d7a779c362919.png",
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=40538932&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
+    },
+    {
+      "id": "13037374",
+      "title": "赞助：25年9月图集合",
+      "cover": "https://i0.hdslb.com/bfs/mall/mall/ba/0b/fccba1c2e7e179cd947bef78f58bf6fe.png",
+      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=13037374&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
       "id": "13273668",
@@ -276,5 +276,5 @@ window.GENERATED_SHOP = {
       "url": "https://www.bilibili.com/cheese/upower/cashier?navhide=1&mid=651921014&otype=up&oid=651921014&levels=10&prePage=cps&msource=cps_showcase_651921014"
     }
   ],
-  "updatedAt": "2026-12-20T14:45:14.754Z"
+  "updatedAt": "2026-12-21T07:55:59.975Z"
 };
