@@ -23,8 +23,8 @@ window.GENERATED_SHOP = {
     "40426737",
     "13309058",
     "13463488",
-    "13334111",
     "40222721",
+    "13334111",
     "13529405",
     "13508626",
     "40931162",
@@ -180,16 +180,16 @@ window.GENERATED_SHOP = {
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=13463488&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
-      "id": "13334111",
-      "title": "25年10月爱莉图集合02【54张】",
-      "cover": "https://i0.hdslb.com/bfs/mall/mall/89/f4/85b57bcc26f83774be72e968dd489390.png",
-      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=13334111&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
-    },
-    {
       "id": "40222721",
       "title": "26年1月蓝P赞助（非常清凉版）",
       "cover": "https://i0.hdslb.com/bfs/mall/mall/b5/4f/c3017c48fcfb82f70e64950d97c3ee5b.jpg",
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=40222721&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
+    },
+    {
+      "id": "13334111",
+      "title": "25年10月爱莉图集合02【54张】",
+      "cover": "https://i0.hdslb.com/bfs/mall/mall/89/f4/85b57bcc26f83774be72e968dd489390.png",
+      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=13334111&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
       "id": "13529405",
@@ -276,5 +276,5 @@ window.GENERATED_SHOP = {
       "url": "https://www.bilibili.com/cheese/upower/cashier?navhide=1&mid=651921014&otype=up&oid=651921014&levels=10&prePage=cps&msource=cps_showcase_651921014"
     }
   ],
-  "updatedAt": "2026-12-21T07:55:59.975Z"
+  "updatedAt": "2026-12-23T20:31:28.743Z"
 };
