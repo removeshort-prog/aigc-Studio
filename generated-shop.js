@@ -18,8 +18,8 @@ window.GENERATED_SHOP = {
     "13037374",
     "13273668",
     "13508657",
-    "40426722",
     "42735607",
+    "40426722",
     "40426737",
     "13309058",
     "13463488",
@@ -30,9 +30,9 @@ window.GENERATED_SHOP = {
     "40931162",
     "40708444",
     "41141980",
+    "42914080",
     "12847622",
     "13336811",
-    "42914080",
     "40253485",
     "42914101",
     "41372980",
@@ -150,16 +150,16 @@ window.GENERATED_SHOP = {
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=13508657&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
-      "id": "40426722",
-      "title": "26年2月崩三图集合",
-      "cover": "https://i0.hdslb.com/bfs/mall/mall/0d/96/035bbe232ee5deae4b1d17c11964c18f.png",
-      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=40426722&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
-    },
-    {
       "id": "42735607",
       "title": "单角色100张图集蓝p赞助【爱莉 虫虫 塞西莉亚 德莉莎】",
       "cover": "https://i0.hdslb.com/bfs/mall/mall/4c/45/159938358f58c50a823d4b2ca46a2d6c.png",
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=42735607&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
+    },
+    {
+      "id": "40426722",
+      "title": "26年2月崩三图集合",
+      "cover": "https://i0.hdslb.com/bfs/mall/mall/0d/96/035bbe232ee5deae4b1d17c11964c18f.png",
+      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=40426722&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
       "id": "40426737",
@@ -222,6 +222,12 @@ window.GENERATED_SHOP = {
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=41141980&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
+      "id": "42914080",
+      "title": "26年12月清凉赞助",
+      "cover": "https://i0.hdslb.com/bfs/mall/mall/2c/73/61661b922927c0e8f631a540c5b1cdca.png",
+      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=42914080&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
+    },
+    {
       "id": "12847622",
       "title": "25年3月-5月图",
       "cover": "https://i0.hdslb.com/bfs/mall/mall/b1/0d/a2a90dee96bafc2cae87e21c3410e369.png",
@@ -232,12 +238,6 @@ window.GENERATED_SHOP = {
       "title": "25年10月其余角色集合【69张】",
       "cover": "https://i0.hdslb.com/bfs/mall/mall/81/6b/734ad61e56dd0efdc0ae9fbd10598af7.jpg",
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=13336811&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
-    },
-    {
-      "id": "42914080",
-      "title": "26年12月清凉赞助",
-      "cover": "https://i0.hdslb.com/bfs/mall/mall/2c/73/61661b922927c0e8f631a540c5b1cdca.png",
-      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=42914080&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
       "id": "40253485",
@@ -276,5 +276,5 @@ window.GENERATED_SHOP = {
       "url": "https://www.bilibili.com/cheese/upower/cashier?navhide=1&mid=651921014&otype=up&oid=651921014&levels=10&prePage=cps&msource=cps_showcase_651921014"
     }
   ],
-  "updatedAt": "2026-12-23T20:31:28.743Z"
+  "updatedAt": "2026-12-26T13:48:28.592Z"
 };
