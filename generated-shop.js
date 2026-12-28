@@ -34,7 +34,6 @@ window.GENERATED_SHOP = {
     "12847622",
     "13336811",
     "40253485",
-    "42914101",
     "41372980",
     "41271430",
     "106654165",
@@ -223,7 +222,7 @@ window.GENERATED_SHOP = {
     },
     {
       "id": "42914080",
-      "title": "26年12月清凉赞助",
+      "title": "27年1月清凉赞助",
       "cover": "https://i0.hdslb.com/bfs/mall/mall/2c/73/61661b922927c0e8f631a540c5b1cdca.png",
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=42914080&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
@@ -244,12 +243,6 @@ window.GENERATED_SHOP = {
       "title": "25年全图集合",
       "cover": "https://i0.hdslb.com/bfs/mall/mall/f4/ef/80de2392a2b9fcc7f6158288fb1baeee.png",
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=40253485&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
-    },
-    {
-      "id": "42914101",
-      "title": "26年9-12月常规全年龄图集合",
-      "cover": "https://i0.hdslb.com/bfs/mall/mall/cb/76/e00b9472c0f7effe755902b1cdc15cc8.png",
-      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=42914101&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
       "id": "41372980",
@@ -276,5 +269,5 @@ window.GENERATED_SHOP = {
       "url": "https://www.bilibili.com/cheese/upower/cashier?navhide=1&mid=651921014&otype=up&oid=651921014&levels=10&prePage=cps&msource=cps_showcase_651921014"
     }
   ],
-  "updatedAt": "2026-12-27T20:08:37.658Z"
+  "updatedAt": "2026-12-28T16:20:18.199Z"
 };
