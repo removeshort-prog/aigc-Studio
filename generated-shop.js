@@ -9,8 +9,8 @@ window.GENERATED_SHOP = {
     "42697144",
     "40931105",
     "12517138",
-    "40070064",
     "41803388",
+    "40070064",
     "40222148",
     "12852155",
     "40538952",
@@ -95,16 +95,16 @@ window.GENERATED_SHOP = {
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=12517138&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
-      "id": "40070064",
-      "title": "25年12月崩三图集合",
-      "cover": "https://i0.hdslb.com/bfs/mall/mall/71/31/30535c05fb089347709fc4c6c3f81ab2.png",
-      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=40070064&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
-    },
-    {
       "id": "41803388",
       "title": "单角色26年1-7集合",
       "cover": "https://i0.hdslb.com/bfs/mall/mall/cd/06/9561c55df9ce2a255fd5a24c94b83b6b.jpg",
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=41803388&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
+    },
+    {
+      "id": "40070064",
+      "title": "25年12月崩三图集合",
+      "cover": "https://i0.hdslb.com/bfs/mall/mall/71/31/30535c05fb089347709fc4c6c3f81ab2.png",
+      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=40070064&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
       "id": "40222148",
@@ -269,5 +269,5 @@ window.GENERATED_SHOP = {
       "url": "https://www.bilibili.com/cheese/upower/cashier?navhide=1&mid=651921014&otype=up&oid=651921014&levels=10&prePage=cps&msource=cps_showcase_651921014"
     }
   ],
-  "updatedAt": "2026-12-28T16:20:18.199Z"
+  "updatedAt": "2026-12-29T00:45:03.036Z"
 };

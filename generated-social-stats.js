@@ -1,6 +1,6 @@
 window.GENERATED_SOCIAL_STATS = {
   "bilibili": {
-    "followers": 23612,
+    "followers": 23624,
     "live": true
   },
   "pixiv": {
