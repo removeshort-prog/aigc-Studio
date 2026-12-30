@@ -5,8 +5,8 @@ window.GENERATED_SHOP = {
     "41935537",
     "41362324",
     "41141864",
-    "12649806",
     "42697144",
+    "12649806",
     "40931105",
     "41803388",
     "12517138",
@@ -71,16 +71,16 @@ window.GENERATED_SHOP = {
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=41141864&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
-      "id": "12649806",
-      "title": "25年7月集合",
-      "cover": "https://i0.hdslb.com/bfs/mall/mall/08/68/52d8fedd4bb0985ad2d64028cca26195.png",
-      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=12649806&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
-    },
-    {
       "id": "42697144",
       "title": "26年11月清凉赞助【大希儿 观星 图集】",
       "cover": "https://i0.hdslb.com/bfs/mall/mall/4b/a5/6bc76150d1bdca6b24bc58b5eb4f0c55.png",
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=42697144&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
+    },
+    {
+      "id": "12649806",
+      "title": "25年7月集合",
+      "cover": "https://i0.hdslb.com/bfs/mall/mall/08/68/52d8fedd4bb0985ad2d64028cca26195.png",
+      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=12649806&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
       "id": "40931105",
@@ -269,5 +269,5 @@ window.GENERATED_SHOP = {
       "url": "https://www.bilibili.com/cheese/upower/cashier?navhide=1&mid=651921014&otype=up&oid=651921014&levels=10&prePage=cps&msource=cps_showcase_651921014"
     }
   ],
-  "updatedAt": "2026-12-29T22:09:23.592Z"
+  "updatedAt": "2026-12-30T09:57:52.431Z"
 };
