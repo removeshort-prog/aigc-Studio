@@ -217,7 +217,7 @@ window.GENERATED_SHOP = {
     {
       "id": "42914080",
       "title": "27年1月清凉赞助",
-      "cover": "https://i0.hdslb.com/bfs/mall/mall/2c/73/61661b922927c0e8f631a540c5b1cdca.png",
+      "cover": "https://i0.hdslb.com/bfs/mall/mall/8c/dc/bf11747c79db8c865b8cd67a0b1b58ea.png",
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=42914080&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
@@ -269,5 +269,5 @@ window.GENERATED_SHOP = {
       "url": "https://www.bilibili.com/cheese/upower/cashier?navhide=1&mid=651921014&otype=up&oid=651921014&levels=10&prePage=cps&msource=cps_showcase_651921014"
     }
   ],
-  "updatedAt": "2026-12-30T17:35:30.047Z"
+  "updatedAt": "2026-12-31T03:37:12.306Z"
 };
