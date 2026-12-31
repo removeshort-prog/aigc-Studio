@@ -27,9 +27,9 @@ window.GENERATED_SHOP = {
     "13334111",
     "13529405",
     "13508626",
+    "42914080",
     "40931162",
     "40708444",
-    "42914080",
     "41141980",
     "12847622",
     "13336811",
@@ -203,6 +203,12 @@ window.GENERATED_SHOP = {
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=13508626&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
+      "id": "42914080",
+      "title": "27年1月清凉赞助",
+      "cover": "https://i0.hdslb.com/bfs/mall/mall/8c/dc/bf11747c79db8c865b8cd67a0b1b58ea.png",
+      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=42914080&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
+    },
+    {
       "id": "40931162",
       "title": "26年5月图常规集合",
       "cover": "https://i0.hdslb.com/bfs/mall/mall/4a/5f/13816bb3ea7a89f8a7210f2caaa7a412.png",
@@ -213,12 +219,6 @@ window.GENERATED_SHOP = {
       "title": "26年4月图常规集合",
       "cover": "https://i0.hdslb.com/bfs/mall/mall/02/05/c8b9ae9cf6050c3adea6abca521220e9.png",
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=40708444&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
-    },
-    {
-      "id": "42914080",
-      "title": "27年1月清凉赞助",
-      "cover": "https://i0.hdslb.com/bfs/mall/mall/8c/dc/bf11747c79db8c865b8cd67a0b1b58ea.png",
-      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=42914080&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
       "id": "41141980",
@@ -269,5 +269,5 @@ window.GENERATED_SHOP = {
       "url": "https://www.bilibili.com/cheese/upower/cashier?navhide=1&mid=651921014&otype=up&oid=651921014&levels=10&prePage=cps&msource=cps_showcase_651921014"
     }
   ],
-  "updatedAt": "2026-12-31T11:38:40.947Z"
+  "updatedAt": "2026-12-31T19:03:29.149Z"
 };
