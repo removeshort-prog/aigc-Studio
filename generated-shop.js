@@ -26,8 +26,8 @@ window.GENERATED_SHOP = {
     "40222721",
     "13334111",
     "13529405",
-    "13508626",
     "42914080",
+    "13508626",
     "40931162",
     "40708444",
     "41141980",
@@ -197,16 +197,16 @@ window.GENERATED_SHOP = {
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=13529405&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
-      "id": "13508626",
-      "title": "25年11月散图【68+16张】",
-      "cover": "https://i0.hdslb.com/bfs/mall/mall/ea/b7/22ddfba605931752a96fc1cbfaf18ca0.jpg",
-      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=13508626&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
-    },
-    {
       "id": "42914080",
       "title": "27年1月清凉赞助",
       "cover": "https://i0.hdslb.com/bfs/mall/mall/8c/dc/bf11747c79db8c865b8cd67a0b1b58ea.png",
       "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=42914080&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
+    },
+    {
+      "id": "13508626",
+      "title": "25年11月散图【68+16张】",
+      "cover": "https://i0.hdslb.com/bfs/mall/mall/ea/b7/22ddfba605931752a96fc1cbfaf18ca0.jpg",
+      "url": "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=13508626&loadingShow=1&noTitleBar=1&msource=cps_showcase_651921014#noReffer=true"
     },
     {
       "id": "40931162",
@@ -269,5 +269,5 @@ window.GENERATED_SHOP = {
       "url": "https://www.bilibili.com/cheese/upower/cashier?navhide=1&mid=651921014&otype=up&oid=651921014&levels=10&prePage=cps&msource=cps_showcase_651921014"
     }
   ],
-  "updatedAt": "2026-12-31T19:03:29.149Z"
+  "updatedAt": "2027-01-02T02:51:28.429Z"
 };
